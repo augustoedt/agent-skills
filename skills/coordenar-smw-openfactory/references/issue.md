@@ -31,5 +31,6 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 - [ ] A decisão vem de um dado simples (uma linha, um estado, um commit), e não de interpretar texto livre?
 - [ ] Nada nela pede `reset --hard`, `clean` ou apagar sem salvar antes?
 - [ ] Casos extremos estão em **Fora do escopo**?
+- [ ] Se mexe em teclado ou eventos externos: o teste usa os eventos reais (ex.: `readline.emitKeypressEvents` com as sequências de verdade), nunca objetos montados à mão?
 - [ ] Cabe numa execução (uma ou duas rodadas)? Se não, divida.
 - [ ] Sem nenhuma menção a ferramentas de IA como autoras.

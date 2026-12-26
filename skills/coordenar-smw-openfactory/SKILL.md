@@ -101,5 +101,10 @@ e abrir uma issue para o achado restante.
 ## Depois de cada merge
 
 `git pull --ff-only` no checkout, rode os testes, limpe a worktree da execução mergeada e só então
-dispare a próxima fase. Lembre a pessoa de reabrir a TUI para carregar o código novo (sem fechar
+dispare a próxima fase.
+
+**O processo que está rodando usa o código de quando foi aberto.** Um merge que muda a própria
+fábrica (prompts, revisor, motor) só vale para execuções disparadas por uma TUI ou um `run`
+**iniciados depois do pull**. Antes de disparar uma fase que depende de uma mudança da fábrica,
+confirme que a TUI foi reaberta. Sinal de que não foi: as revisões não seguem o formato novo. Lembre a pessoa de reabrir a TUI para carregar o código novo (sem fechar
 enquanto houver execução ativa, se a fábrica ainda não encerra os agentes ao sair).

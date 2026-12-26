@@ -1,0 +1,35 @@
+# Modelo de issue para a smw-openfactory
+
+Curta, com objetivo e limites, não passo a passo. Português do Brasil.
+
+```markdown
+<Uma ou duas frases: o que acontece hoje e por que é um problema. Com um caso concreto.>
+
+> **Histórico:** <só se for uma reescrita: o que a tentativa anterior fez e por que bateu no teto.>
+
+**Depende de:** #N (<por quê>)          ← só se houver
+
+**Resultado esperado:** <o comportamento novo, do ponto de vista de quem usa.>
+
+**Desenho:**                             ← obrigatório quando mexe em decisão da fábrica
+- <o mecanismo escolhido: de onde vem a decisão, onde é conferido, o que acontece em caso de dúvida>
+
+**Nunca pode acontecer:**                ← obrigatório quando mexe em decisão da fábrica
+- <ex.: um texto mal formatado mudar o veredito; apagar commit ou arquivo da pessoa; um agente iniciar depois do encerramento>
+
+**Fora do escopo:** <casos extremos que não valem a pena agora>
+
+**Critérios:**
+- <comportamento verificável, cada um com o seu teste>
+- Teste para cada item de "Nunca pode acontecer".
+```
+
+## Conferência antes de publicar a issue
+
+- [ ] Dá para dizer quais arquivos ela deve tocar? (Use isso no plano de paralelo.)
+- [ ] Se mexe em veredito, cancelamento, retomada, publicação, exclusão ou concorrência: tem **Desenho** e **Nunca pode acontecer**?
+- [ ] A decisão vem de um dado simples (uma linha, um estado, um commit), e não de interpretar texto livre?
+- [ ] Nada nela pede `reset --hard`, `clean` ou apagar sem salvar antes?
+- [ ] Casos extremos estão em **Fora do escopo**?
+- [ ] Cabe numa execução (uma ou duas rodadas)? Se não, divida.
+- [ ] Sem nenhuma menção a ferramentas de IA como autoras.

@@ -33,4 +33,8 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 - [ ] Casos extremos estão em **Fora do escopo**?
 - [ ] Se mexe em teclado ou eventos externos: o teste usa os eventos reais (ex.: `readline.emitKeypressEvents` com as sequências de verdade), nunca objetos montados à mão?
 - [ ] Cabe numa execução (uma ou duas rodadas)? Se não, divida.
+- [ ] Um mecanismo e uma parte do código só? "Resultado esperado" com itens de partes diferentes, ou "Nunca" com garantias de mecanismos diferentes → divida.
+- [ ] Cada "Nunca pode acontecer" é garantido num **ponto único** (portão), e não por conferências espalhadas?
+- [ ] Algum critério de teste passaria sem a mudança (ex.: trocar a função real por um booleano)? Exija que o teste falhe com o código antigo.
+- [ ] Passou pela revisão de desenho (`revisao-de-desenho.md`) sem bloqueantes?
 - [ ] Sem nenhuma menção a ferramentas de IA como autoras.

@@ -41,6 +41,22 @@ Sinais de desenho frágil, que o revisor vai achar rodada após rodada:
 Declare **fora do escopo** os casos extremos que não valem a pena (disco cheio, PID reaproveitado).
 Sem isso, o revisor os trata como bloqueantes.
 
+**Tamanho: um mecanismo, uma parte do código.** Divida quando:
+- o "Resultado esperado" tem itens que tocam partes diferentes (motor e TUI, consulta e rolagem);
+- o "Nunca pode acontecer" mistura garantias de mecanismos diferentes;
+- os critérios passam de 5 ou 6 testes.
+As issues que bateram no teto quase sempre juntavam assuntos (#7, #39, #41). As pequenas passam de primeira.
+
+**Garantia num ponto só.** Se um "nunca X" precisa ser conferido em vários lugares ("antes de cada
+etapa"), cada `await` vira uma janela e o revisor acha uma nova a cada rodada. Desenhe um portão
+único por onde tudo passa (ex.: o `runProc` recusa iniciar processo depois do encerramento; o
+`setState` só aceita `interrupted` depois dele).
+
+**Revisão do desenho antes de disparar.** Toda issue que mexe em decisão da fábrica passa por um
+revisor que lê só a issue e o código e tenta quebrar o desenho (prompt em
+[references/revisao-de-desenho.md](references/revisao-de-desenho.md); ~1 min com o Pi em `high`).
+Com bloqueantes de desenho, reescreva antes de disparar. Três rodadas de ~6 min custam bem mais.
+
 Ideia ainda não decidida vira issue com a label `proposta` e o aviso "Proposta em avaliação.
 Não executar." no topo. Aprovada: tira a label. Descartada: fecha como "not planned".
 

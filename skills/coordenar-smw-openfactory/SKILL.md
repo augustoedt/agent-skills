@@ -41,11 +41,17 @@ Sinais de desenho frágil, que o revisor vai achar rodada após rodada:
 Declare **fora do escopo** os casos extremos que não valem a pena (disco cheio, PID reaproveitado).
 Sem isso, o revisor os trata como bloqueantes.
 
-**Tamanho: um mecanismo, uma parte do código.** Divida quando:
+**Tamanho: um mecanismo, uma parte do código.** Dividir só **ao escrever**, quando há dois
+mecanismos que **entregam valor sozinhos** (consumidores e arquivos diferentes, cada um útil sem o
+outro: o cálculo puro e a integração na TUI, o motor e a tecla). Sinais:
 - o "Resultado esperado" tem itens que tocam partes diferentes (motor e TUI, consulta e rolagem);
-- o "Nunca pode acontecer" mistura garantias de mecanismos diferentes;
-- os critérios passam de 5 ou 6 testes.
+- o "Nunca pode acontecer" mistura garantias de mecanismos diferentes.
 As issues que bateram no teto quase sempre juntavam assuntos (#7, #39, #41). As pequenas passam de primeira.
+
+**Critérios: alvo até 6, teto 10.** O número de critérios não é motivo para dividir. Passou de 10,
+**simplifique a promessa** (garantia mais estreita, menos casos), não crie outra issue.
+
+**Nunca dividir como reação a bloqueantes.** Dividir por causa de bloqueante cria issues infinitas.
 
 **Garantia num ponto só.** Se um "nunca X" precisa ser conferido em vários lugares ("antes de cada
 etapa"), cada `await` vira uma janela e o revisor acha uma nova a cada rodada. Desenhe um portão
@@ -55,7 +61,16 @@ etapa"), cada `await` vira uma janela e o revisor acha uma nova a cada rodada. D
 **Revisão do desenho antes de disparar.** Toda issue que mexe em decisão da fábrica passa por um
 revisor que lê só a issue e o código e tenta quebrar o desenho (prompt em
 [references/revisao-de-desenho.md](references/revisao-de-desenho.md); ~1 min com o Pi em `high`).
-Com bloqueantes de desenho, reescreva antes de disparar. Três rodadas de ~6 min custam bem mais.
+Três rodadas de ~6 min na fábrica custam bem mais.
+
+**Uma revisão de desenho só, e a issue não cresce.** Para cada bloqueante, nesta ordem:
+1. contradição ou ambiguidade no que a issue já promete → corrija o texto, sem critério novo;
+2. risco novo → **fora do escopo**, numa linha;
+3. risco barato de evitar → **medida no Desenho**, sem critério de prova;
+4. risco que é o centro da issue → critério só **trocando** outro (o número da criação é o teto).
+Se nenhum resolve, a issue estava mal recortada: simplifique a promessa. Não divida, não revise de novo.
+(Na #113, critérios acrescentados na revisão, de 8 para 14, geraram a cauda longa; trocá-los por
+um teste do mecanismo único resolveu.)
 
 Ideia ainda não decidida vira issue com a label `proposta` e o aviso "Proposta em avaliação.
 Não executar." no topo. Aprovada: tira a label. Descartada: fecha como "not planned".
@@ -84,6 +99,10 @@ Não executar." no topo. Aprovada: tira a label. Descartada: fecha como "not pla
 - Bloqueio por teto de correções: compare as rodadas.
   - Achados **diminuindo** até um caso extremo → candidata a exceção (seção 5).
   - Achados **novos do mesmo tipo** → problema de desenho → reescrever a issue.
+  - **Cauda longa** (casos cada vez mais estreitos na mesma função) → estreite a garantia na issue,
+    atualize a cópia em `run.json` (`issue.body`, sob lock, evento `issue-updated`), faça o commit
+    da correção e rode `recheck <id>`. Mesma issue, mesmo código; nunca uma issue nova.
+- Limites fixos: 1 revisão de desenho, 10 critérios, as 2 correções da fábrica; depois, a regra acima.
 - Falha de ambiente (worker caiu, tempo esgotado, sem resposta) não é culpa do código: tente de novo.
 - Velocidade: o tempo está quase todo nos modelos, não na fábrica. Meça pelo `events.jsonl` antes
   de propor troca de modelo ou de worker.

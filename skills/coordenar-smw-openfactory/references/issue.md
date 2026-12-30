@@ -32,9 +32,10 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 - [ ] Nada nela pede `reset --hard`, `clean` ou apagar sem salvar antes?
 - [ ] Casos extremos estão em **Fora do escopo**?
 - [ ] Se mexe em teclado ou eventos externos: o teste usa os eventos reais (ex.: `readline.emitKeypressEvents` com as sequências de verdade), nunca objetos montados à mão?
-- [ ] Cabe numa execução (uma ou duas rodadas)? Se não, divida.
-- [ ] Um mecanismo e uma parte do código só? "Resultado esperado" com itens de partes diferentes, ou "Nunca" com garantias de mecanismos diferentes → divida.
+- [ ] Cabe numa execução (uma ou duas rodadas)? Se não, simplifique a promessa; divida só se forem dois mecanismos que entregam valor sozinhos.
+- [ ] No máximo 10 critérios (alvo até 6)?
+- [ ] Um mecanismo e uma parte do código só? "Resultado esperado" com itens de partes diferentes, ou "Nunca" com garantias de mecanismos diferentes → divida (só ao escrever, nunca por causa de bloqueantes).
 - [ ] Cada "Nunca pode acontecer" é garantido num **ponto único** (portão), e não por conferências espalhadas?
 - [ ] Algum critério de teste passaria sem a mudança (ex.: trocar a função real por um booleano)? Exija que o teste falhe com o código antigo.
-- [ ] Passou pela revisão de desenho (`revisao-de-desenho.md`) sem bloqueantes?
+- [ ] Passou por **uma** revisão de desenho (`revisao-de-desenho.md`), com cada bloqueante aplicado sem aumentar a issue (texto → fora do escopo → medida → troca de critério)?
 - [ ] Sem nenhuma menção a ferramentas de IA como autoras.

@@ -7,7 +7,7 @@ pi -p --provider openai-codex --model openai-codex/gpt-6.3-astra --thinking high
   --no-session --exclude-tools edit,write @prompt.md > saida.md
 ```
 
-Várias issues podem ser revisadas em paralelo. Leia os bloqueantes: se procedem, reescreva a issue e revise de novo.
+Várias issues podem ser revisadas em paralelo. **Uma revisão por issue.** Aplique os bloqueantes que procedem sem aumentar a issue (regra em `SKILL.md`, seção 1: texto → fora do escopo → medida → troca de critério) e crie a issue; não revise de novo. Se o revisor sugerir dividir, divida só se forem dois mecanismos que entregam valor sozinhos.
 
 ## Prompt
 

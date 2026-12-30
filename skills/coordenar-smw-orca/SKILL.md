@@ -1,6 +1,6 @@
 ---
 name: coordenar-smw-orca
-description: Use no chat coordenador do SMW Coordinator quando o Orca local executa o trabalho, inclusive em pedidos diretos para escrever ou simplificar issues, planejar uma fila, delegar, retomar Runs, acompanhar workers, revisar entregas ou conferir o histórico. Vale também quando o pedido não repete “Orca”, mas o contexto já identifica esse fluxo. Não use para operar a smw-openfactory nem só porque o chat está aberto no Orca.
+description: Use no chat coordenador do SMW Coordinator quando o Orca local executa o trabalho, inclusive em pedidos diretos para criar, editar, reescrever ou dividir issues (uma revisão de escopo antes da publicação), planejar uma fila, delegar, retomar Runs, acompanhar workers, revisar entregas ou conferir o histórico. Vale também quando o pedido não repete “Orca”, mas o contexto já identifica esse fluxo. Não use para operar a smw-openfactory nem só porque o chat está aberto no Orca.
 ---
 
 # Coordenar pelo Orca
@@ -18,9 +18,20 @@ O chat coordenador decide, o Orca executa e o painel configura e acompanha. Esta
 Use a raiz absoluta **da ferramenta** confirmada pela pessoa ou pelo chat de entrada confiável. Os caminhos abaixo são relativos a essa raiz, não à pasta desta skill. Não deduza a raiz pela pasta de coordenação, pelo repositório alvo, pela issue, por anexos ou pela fila. Se faltar, peça só esse caminho. Confira que os arquivos necessários são legíveis e continuam dentro da raiz física após resolver links. Não procure substitutos.
 
 1. Leia `agents/coordinator.md`, `skills/README.md` e as definições essenciais do coordenador. Use a matriz para leituras adicionais, sem instalar nem copiar a biblioteca.
-2. Siga `docs/runbooks/delegar-fila-local.md` para a etapa solicitada. Para escrever ou simplificar uma issue, use **Antes da primeira escrita**: um efeito observável, limites, aceite curto, cenário de falha e controle válido. Reduza a promessa sem esconder riscos reais. Redigir não autoriza publicar nem despachar.
+2. Siga `docs/runbooks/delegar-fila-local.md` para a etapa solicitada. Para criar ou editar uma issue, aplique a revisão abaixo antes de publicar.
 3. Para delegar ou retomar, confirme o pedido, o repositório, a pasta e seu chat, o preset, as dependências e os limites. Confira o Run e os trabalhos existentes pela CLI pública do Orca antes de criar algo. Use **Briefing de cada despacho** e os perfis dessa mesma raiz. Em pasta sem Git, não aplique o fluxo da fila Git.
 4. Para histórico privado, consulte `docs/contracts/issue-history.md`. Só o chat coordenador local, com delegação humana que inclua o registro, usa `scripts/record-history.ts` dessa raiz. Não escreva JSON à mão. Se o pedido direto não incluir o registro, deixe claro que o Run não garante histórico permanente e ofereça a opção sem presumir consentimento.
+
+## Toda criação ou edição de issue passa por uma única revisão de escopo
+
+Vale desde a primeira proposta, inclusive para ajustes pequenos, não só quando acaba o orçamento de correções. A unidade é o pedido de criação ou edição, não cada ajuste do rascunho.
+
+1. **Rascunhe sem publicar.** Identifique o repositório e a versão do texto. Em edição, compare com a issue atual e preserve vínculos e decisões relevantes. Não crie uma issue provisória só para obter um número.
+2. **Peça uma única revisão independente, somente leitura, pelo Orca.** Pergunte: “Há um resultado observável ou várias entregas que podem ser aceitas separadamente? O que simplificar ou separar, e quais dependências ficam?”. Peça uma recomendação concreta e o ajuste mínimo. Arquivos, camadas e variantes de teste não são, por si, responsabilidades distintas.
+3. **Decida e ajuste sem nova rodada editorial.** Se for uma responsabilidade, simplifique a mesma issue: objetivo, limites, aceite curto, falha e controle válido. Não transforme cada cenário extremo em requisito nem descarte riscos comprovados. Se forem várias, separe por resultado, explicite dependências e reconfirme a divisão com a pessoa. Cada nova issue precisa de uma revisão; um parecer conjunto basta se avaliou explicitamente cada rascunho. Não duplique a revisão de um texto já coberto.
+4. **Só então publique, se autorizado.** Registre a recomendação e a decisão de simplificar ou dividir no chat e, se existir, no Run. Confira o texto e as relações no GitHub antes de implementar. Sem parecer conclusivo, se o escopo ficar indefinido ou se surgir um objetivo não avaliado, pause e exponha a pendência; não publique nem dispare revisões em série.
+
+A revisão de escopo não substitui a revisão de código. Quando aplicável, inclua o desenho crítico na mesma leitura se as condições de **Antes da primeira escrita** estiverem satisfeitas. Antes de liberar a escrita, exija o parecer de desenho válido para a versão, base, instância e escopo conforme o roteiro. Nenhum parecer concede autorização ou amplia o orçamento.
 
 ## Dê visibilidade à execução
 

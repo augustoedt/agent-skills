@@ -21,6 +21,8 @@ Seu trabalho é tentar quebrar o desenho:
 - Algo pedido é impossível ou contradiz o código atual (nomes de funções, arquivos, estados que não existem)?
 - A issue cabe em uma execução (um mecanismo, uma parte do código)? Se mistura partes, diga como dividir.
 - Algum critério de teste passaria mesmo sem a mudança?
+- Algum teste de recusa pedido passaria por outro motivo (entrada com mais de um defeito, só o código de saída conferido, expressão que também casa com a saída de sucesso)?
+- Se é regra de lint: os casos pedidos cobrem crases, expressão aninhada, subpastas, literais que não são texto e o escopo `src` × `test`?
 
 ## Bloqueantes de desenho
 Cada um com o trecho da issue, o arquivo:linha do código relevante e um caso concreto que falha. Só o que faria o implementador bater no teto de correções.

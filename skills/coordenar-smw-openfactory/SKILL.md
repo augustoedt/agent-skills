@@ -112,8 +112,9 @@ Não executar." no topo. Aprovada: tira a label. Descartada: fecha como "not pla
 Antes de recomendar aprovação, sempre:
 1. `git diff <baseSha>..HEAD` na worktree: faz só o que a issue pede? Algo fora do escopo?
 2. Os critérios da issue estão cobertos, inclusive os de "nunca pode acontecer"? Procure o teste de cada um.
-3. A última revisão: o que sobrou como sugestão é mesmo menor?
-4. Rode o check na worktree se houver dúvida.
+3. Cada teste de recusa pedido confere o motivo com uma entrada de um único defeito? Se passaria por outro motivo, não está pronto.
+4. A última revisão: o que sobrou como sugestão é mesmo menor?
+5. Rode o check na worktree se houver dúvida.
 
 Leve à pessoa, curto: o que mudou (arquivos, +/−), o que conferiu, o que sobrou e a recomendação
 (aprovar, aprovar com issue de seguimento, ou rodar de novo). Diga como aprovar (tecla `a` na TUI).

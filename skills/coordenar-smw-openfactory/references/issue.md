@@ -37,6 +37,7 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 - [ ] Um mecanismo e uma parte do código só? "Resultado esperado" com itens de partes diferentes, ou "Nunca" com garantias de mecanismos diferentes → divida (só ao escrever, nunca por causa de bloqueantes).
 - [ ] Cada "Nunca pode acontecer" é garantido num **ponto único** (portão), e não por conferências espalhadas?
 - [ ] Algum critério de teste passaria sem a mudança (ex.: trocar a função real por um booleano)? Exija que o teste falhe com o código antigo.
+- [ ] Critério de mutação fala do **comportamento** que precisa falhar (ex.: "o adapter aceitar uma medição inválida"), nunca de cada linha de código? Com validação em camadas, remover uma linha que outra camada cobre é inofensivo, e o revisor acharia "falhas" sem fim.
 - [ ] Se usa uma estrutura comum (adapter, interface, formato do `run.json`): ela só **acrescenta** (adapter novo, campo opcional) e herda a suíte de contrato? Se precisa mudar o significado ou remover algo da estrutura, isso é **outra issue**, explícita, que diz o que quebra e como migrar.
 - [ ] Ao dividir uma issue: todas as partes foram criadas na hora, e o "Depende de" das issues dependentes aponta para a parte certa? A original só fecha quando a última parte existe.
 - [ ] Passou por **uma** revisão de desenho (`revisao-de-desenho.md`), com cada bloqueante aplicado sem aumentar a issue (texto → fora do escopo → medida → troca de critério)?

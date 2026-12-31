@@ -80,6 +80,8 @@ Não executar." no topo. Aprovada: tira a label. Descartada: fecha como "not pla
 - Duas issues rodam juntas só se **não redesenham a mesma parte** (mesmo arquivo central ou mesmo
   ciclo de vida: motor, cancelamento, retomada). Tocar o mesmo arquivo em pontos distantes é aceitável.
 - Dependência explícita ("Depende de: #N") vai no corpo da issue.
+- Issue que cria uma **regra de lint** (ou muda o check) roda **sozinha**: código escrito em paralelo, antes da regra, passa no próprio check e quebra a main depois do merge (aconteceu com #171 × #173: a regra 8 entrou e o teste da #171 a violava). Se rodaram juntas, rode o check na main logo após os dois merges.
+- Nunca dispare uma issue que já tem execução `ready` ou `published`: até o merge ela ainda aparece aberta na aba Issues.
 - Uma fase só começa depois do **merge de todas** da fase anterior **e** de um `git pull --ff-only`
   no checkout: cada execução parte da `origin/main` do momento em que começa.
 - Melhoria que afeta todas as revisões ou o motor vem antes do resto.

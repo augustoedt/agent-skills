@@ -22,6 +22,7 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 **Critérios:**
 - <comportamento verificável, cada um com o seu teste>
 - Teste para cada item de "Nunca pode acontecer".
+- Testes no arquivo do módulo; os que perderem o sentido são apagados.
 ```
 
 ## Conferência antes de publicar a issue
@@ -36,6 +37,7 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 - [ ] No máximo 10 critérios (alvo até 6)?
 - [ ] Um mecanismo e uma parte do código só? "Resultado esperado" com itens de partes diferentes, ou "Nunca" com garantias de mecanismos diferentes → divida (só ao escrever, nunca por causa de bloqueantes).
 - [ ] Cada "Nunca pode acontecer" é garantido num **ponto único** (portão), e não por conferências espalhadas?
+- [ ] Cada critério pede **um** teste novo, e só se nenhum teste existente já confere aquilo (casos parecidos viram uma tabela). Remoção apaga os testes do que saiu.
 - [ ] Algum critério de teste passaria sem a mudança (ex.: trocar a função real por um booleano)? Exija que o teste falhe com o código antigo.
 - [ ] Critério de **recusa ou erro** ("sai com código 2", "rejeita X"): o teste usa uma entrada com **um único defeito** e confere o **motivo** (a mensagem, no canal certo), não só o código? (Na análise das #100–#165, o tipo de bloqueante mais comum: 8 issues com teste de recusa que passava por outro motivo.)
 - [ ] O valor esperado de cada teste pedido vem da **saída real** (processo, arquivo gravado, resposta do comando) ou de um **literal**, nunca da mesma função ou constante que a implementação usa? (`test-mirrors-implementation`: #20, #186, #113, #131.)

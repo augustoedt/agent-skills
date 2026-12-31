@@ -117,6 +117,7 @@ Antes de recomendar aprovação, sempre:
 3. Cada teste de recusa pedido confere o motivo com uma entrada de um único defeito? Se passaria por outro motivo, não está pronto.
 4. A última revisão: o que sobrou como sugestão é mesmo menor?
 5. Rode o check na worktree se houver dúvida.
+6. `git diff --stat <baseSha>..HEAD -- test/`: remoção com saldo positivo ou teste repetido → consolide antes de aprovar.
 
 Leve à pessoa, curto: o que mudou (arquivos, +/−), o que conferiu, o que sobrou e a recomendação
 (aprovar, aprovar com issue de seguimento, ou rodar de novo). Diga como aprovar (tecla `a` na TUI).

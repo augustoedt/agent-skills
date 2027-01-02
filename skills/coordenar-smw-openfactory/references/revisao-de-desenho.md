@@ -20,6 +20,7 @@ Seu trabalho é tentar quebrar o desenho:
 - Alguma decisão vem de interpretar texto livre ou saída longa/truncável?
 - Algo pedido é impossível ou contradiz o código atual (nomes de funções, arquivos, estados que não existem)?
 - A issue cabe em uma execução (um mecanismo, uma parte do código)? Se mistura partes, diga como dividir.
+- Falta em "Casos de borda" algum caso especial que um implementador razoável faria diferente (dado antigo, só um papel, camada ausente)? Linha óbvia que pode sair vai em Sugestões, nunca em Bloqueantes.
 - Algum critério de teste passaria mesmo sem a mudança?
 - Algum teste de recusa pedido passaria por outro motivo (entrada com mais de um defeito, só o código de saída conferido, expressão que também casa com a saída de sucesso)?
 - Se é regra de lint: os casos pedidos cobrem crases, expressão aninhada, subpastas, literais que não são texto e o escopo `src` × `test`?

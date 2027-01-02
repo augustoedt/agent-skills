@@ -19,6 +19,13 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 
 **Fora do escopo:** <casos extremos que não valem a pena agora>
 
+**Casos de borda:**                      ← só casos dentro do escopo que um implementador poderia fazer diferente
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| <nome curto, vira o nome do caso no teste> | <valores concretos> | <texto, valor ou código de saída exato> |
+
+Os casos acima entram num único teste em tabela e contam como um critério.
+
 **Critérios:**
 - <comportamento verificável, cada um com o seu teste>
 - Teste para cada item de "Nunca pode acontecer".
@@ -32,6 +39,7 @@ Curta, com objetivo e limites, não passo a passo. Português do Brasil.
 - [ ] A decisão vem de um dado simples (uma linha, um estado, um commit), e não de interpretar texto livre?
 - [ ] Nada nela pede `reset --hard`, `clean` ou apagar sem salvar antes?
 - [ ] Casos extremos estão em **Fora do escopo**?
+- [ ] **Casos de borda**: cada regra geral com um caso especial (só um papel trocado, dado antigo sem o campo novo, camada ausente) tem a sua linha, com resultado exato? 2 a 5 linhas, só o ambíguo; o extremo que não vale a pena vai para **Fora do escopo**. (Origem dos `wrong-result` em #276, #278 e #292.)
 - [ ] Se mexe em teclado ou eventos externos: o teste usa os eventos reais (ex.: `readline.emitKeypressEvents` com as sequências de verdade), nunca objetos montados à mão?
 - [ ] Cabe numa execução (uma ou duas rodadas)? Se não, simplifique a promessa; divida só se forem dois mecanismos que entregam valor sozinhos.
 - [ ] No máximo 10 critérios (alvo até 6)?
